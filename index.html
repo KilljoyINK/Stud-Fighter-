@@ -380,7 +380,7 @@ function hud(){
 }
 function big(t,y,s,c){x.font=s+'px Bungee,system-ui';x.textAlign='center';x.lineWidth=s/5;x.strokeStyle='#1f1240';x.strokeText(t,W/2,y);x.fillStyle=c;x.fillText(t,W/2,y)}
 const THOUGHTS=['Your partner just got a flirty text...','You think you know who sent it.','Time to fight!'];
-const BEATS=[2.4,3,5.4,1e9,1e9,1e9];let beat=0,storyT=0;
+const BEATS=[2.4,3,5.4,...THOUGHTS.map((t,i)=>t.length/32+(i===THOUGHTS.length-1?1.6:2.2))];let beat=0,storyT=0;
 function nextBeat(){if(beat>=3){const n=THOUGHTS[beat-3].length/32+.1;if(storyT<n){storyT=n;return}}beat++;storyT=0;if(beat>=BEATS.length)endStory()}
 function beginStory(){phase='story';beat=0;storyT=0}
 function endStory(){phase='title';beat=0;storyT=0}
@@ -449,7 +449,6 @@ function drawStory(){
   const desk=document.documentElement.classList.contains('desk');
   x.font='13px Bungee,system-ui';const sk=desk?'Esc to skip':'Skip ›',sw2=x.measureText(sk).width+24;
   x.fillStyle='#ffffff26';x.beginPath();x.roundRect(W-sw2-16,16,sw2,30,15);x.fill();x.fillStyle='#fff';x.textAlign='center';x.fillText(sk,W-16-sw2/2,36);
-  x.font='600 12px "Baloo 2",system-ui';x.fillStyle='#ffffff99';x.fillText(desk?'Enter to continue':'Tap to continue',W/2,H-10);
 }
 function drawThought(i,t){
   const txt=THOUGHTS[i],last=i===THOUGHTS.length-1,shown=txt.slice(0,Math.floor(t*32)),desk=document.documentElement.classList.contains('desk');
@@ -468,9 +467,6 @@ function drawThought(i,t){
   if(!last){headCircle(cx-bw/2+6,cy-bh/2+4,34);heart(cx-bw/2+36,cy-bh/2+36,1.4)}
   x.font='13px Bungee,system-ui';const sk=desk?'Esc to skip':'Skip ›',sw2=x.measureText(sk).width+24;
   x.fillStyle='#ffffff26';x.beginPath();x.roundRect(W-sw2-16,16,sw2,30,15);x.fill();x.fillStyle='#fff';x.textAlign='center';x.fillText(sk,W-16-sw2/2,36);
-  if(t*32>=txt.length){const nt=last?(desk?'Enter to choose your fighter':'Tap to choose your fighter'):(desk?'Enter for next':'Tap for next');
-    x.font='14px Bungee,system-ui';const nw=x.measureText(nt).width+36;x.globalAlpha=.75+.25*Math.sin(time*4);
-    x.fillStyle='#ffd23f';x.beginPath();x.roundRect(W/2-nw/2,355,nw,34,17);x.fill();x.fillStyle='#1f1240';x.fillText(nt,W/2,377);x.globalAlpha=1}
 }
 let endWin=false,endT=0;
 const REPLY={win:['i\u2019m good','i\u2019m laid up with my boo'],lose:['i\u2019m coooommming']};
